@@ -52,11 +52,13 @@ function irAlInicio() {
   mostrarPantalla("inicio");
 }
 
-function irAlFormulario() {
-  limpiarErrores();
-  mostrarPantalla("formulario");
-}
-
+ function irAlFormulario(fechaId) {
+     limpiarErrores();
+     if (fechaId) {
+       campoFecha.value = fechaId;
+     }
+     mostrarPantalla("formulario");
+   }
 // ---------- Pantalla 1: tarjetas de fechas ----------
 function pintarFechas() {
   listaFechas.innerHTML = "";
@@ -85,7 +87,7 @@ function pintarFechas() {
       boton.textContent = "Reservar";
       boton.setAttribute("aria-label", "Reservar para el " + salida.texto);
       boton.addEventListener("click", function () {
-        irAlFormulario();
+         irAlFormulario(salida.id);
       });
     } else {
       boton.textContent = "Sin cupos";
