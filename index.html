@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservas de turismo comunitario - Prototipo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <h1>Turismo comunitario del Lago Titicaca</h1>
+    <p class="aviso">Prototipo educativo · todos los datos son ficticios</p>
+  </header>
+
+  <main>
+
+    <!-- PANTALLA 1: INICIO -->
+    <section id="pantalla-inicio" class="pantalla" aria-labelledby="titulo-inicio">
+      <p class="paso">Paso 1 de 3</p>
+      <h2 id="titulo-inicio" tabindex="-1">Excursión de un día</h2>
+      <p>Recorrido guiado por el lago con las comunidades locales. Cada salida tiene capacidad para 20 personas.</p>
+      <p><strong>Elija una fecha y pulse «Reservar».</strong></p>
+      <ul id="lista-fechas" class="fechas"></ul>
+    </section>
+
+    <!-- PANTALLA 2: FORMULARIO -->
+    <section id="pantalla-formulario" class="pantalla" aria-labelledby="titulo-formulario" hidden>
+      <p class="paso">Paso 2 de 3</p>
+      <h2 id="titulo-formulario" tabindex="-1">Solicitud de reserva</h2>
+      <p class="ayuda">Los campos con <span class="obligatorio">*</span> son obligatorios. Use datos ficticios: no escriba su nombre ni su teléfono reales.</p>
+
+      <form id="formulario" novalidate>
+
+        <div class="campo">
+          <label for="nombre">Nombre <span class="obligatorio">*</span></label>
+          <input type="text" id="nombre" name="nombre" autocomplete="off"
+                 placeholder="Ej.: Ana Ficticia" aria-describedby="error-nombre">
+          <p class="error" id="error-nombre" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="telefono">Teléfono <span class="obligatorio">*</span></label>
+          <input type="tel" id="telefono" name="telefono" inputmode="numeric" autocomplete="off"
+                 placeholder="Ej.: 70000000" aria-describedby="ayuda-telefono error-telefono">
+          <p class="ayuda" id="ayuda-telefono">Solo números, 7 u 8 dígitos.</p>
+          <p class="error" id="error-telefono" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="fecha">Fecha de la excursión <span class="obligatorio">*</span></label>
+          <select id="fecha" name="fecha" aria-describedby="error-fecha"></select>
+          <p class="error" id="error-fecha" aria-live="polite"></p>
+        </div>
+
+        <div class="campo">
+          <label for="personas">Cantidad de personas <span class="obligatorio">*</span></label>
+          <input type="number" id="personas" name="personas" min="1" max="20" inputmode="numeric"
+                 placeholder="Ej.: 3" aria-describedby="ayuda-personas error-personas">
+          <p class="ayuda" id="ayuda-personas">Entre 1 y 20 personas.</p>
+          <p class="error" id="error-personas" aria-live="polite"></p>
+        </div>
+
+        <div class="botones">
+          <button type="submit" class="boton">Enviar solicitud</button>
+          <button type="button" id="volver-formulario" class="boton secundario">Volver al inicio</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- PANTALLA 3: CONFIRMACIÓN -->
+    <section id="pantalla-confirmacion" class="pantalla" aria-labelledby="titulo-confirmacion" hidden>
+      <p class="paso">Paso 3 de 3</p>
+      <div class="exito" aria-hidden="true">✓</div>
+      <h2 id="titulo-confirmacion" tabindex="-1">Solicitud recibida</h2>
+      <p>Guarde su número de reserva:</p>
+      <p class="numero-reserva" id="numero-reserva"></p>
+
+      <dl class="resumen">
+        <dt>A nombre de</dt>
+        <dd id="resumen-nombre"></dd>
+        <dt>Fecha</dt>
+        <dd id="resumen-fecha"></dd>
+        <dt>Personas</dt>
+        <dd id="resumen-personas"></dd>
+      </dl>
+
+      <p class="ayuda">Esta es una simulación: no se realizó ninguna reserva real ni se guardó información personal.</p>
+      <div class="botones">
+        <button type="button" id="volver-confirmacion" class="boton">Volver al inicio</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>Práctica «Mi primer prototipo» · Análisis y Diseño de Sistemas I</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
